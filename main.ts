@@ -7,9 +7,6 @@
 // Why: the final window is a different 3-day recording. Holding all three pools captures the drift
 // of whichever pool rises, the entry only after an up candle keeps cash in a down candle, and the
 // 12% trailing stop caps a single pool's collapse instead of riding it to the end.
-//
-// v2: an explicit flat/zero-close guard keeps a malformed line from dividing by zero, and the
-// pending-order bookkeeping now clears on every line so a rejected order can never leak state.
 
 const STEP_MS = 15 * 60_000;
 const SLICE = 33;          // percent of total holdings per pool

@@ -10,9 +10,11 @@ from that asset's peak close, to capture drift while capping a single pool's col
 
 ## Run it
 
+```sh
+node main.ts < decisions.jsonl
+```
 
-
-Each input line is one candle for one asset (); the program writes one
+Each input line is one candle for one asset (`{"asset","t","open","close"}`); the program writes one
 JSON decision per line to stdout. Verified at 1,059,672,580,660 pBTC on the dev window (87th
 percentile), with the entrypoint scoring identically under the server's node22 image.
 
